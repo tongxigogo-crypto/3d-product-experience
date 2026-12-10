@@ -42,9 +42,14 @@ replace user visual acceptance. External research remains **待核验** until a
 scoped POC or official source confirms it.
 
 For a new 3D task, before the baseline pass, check your local 3D Research /
-Capability Registry (or workspace knowledge base) and choose the route that
-matches the request once for that task. It is a retrieval order, not an
-automatic package choice; project code, lockfiles, and acceptance evidence
+Capability Registry (or workspace knowledge base) and choose the matching production route once for that task:
+
+| Route | When to select | Primary tools & references |
+| --- | --- | --- |
+| **Route 1: Direct Three.js Web** | Procedural scenes, particles/bloom lighting, instanced geometry, or lightweight interactive/9:16 video demos without sculpted organic CAD/AI meshes | Direct Three.js (`references/threejs-cinematic-single-file-recipe.md`, `references/single-file-bundle-guide.md`, `references/state-engine-architecture.md`) |
+| **Route 2: AI 3D / Parametric → Local Blender (MCP + Headless) → Web Delivery** | Photorealistic products (apparel, glassware, profiles, soft goods) needing organic drape, high-res print isolation, multi-material switching, or Cycles studio renders + standalone GLB/HTML delivery | Base mesh (Hunyuan3D / Tripo / lathe) → local Blender MCP (`get_scene_info` / `look`) + headless CLI (`--factory-startup --python-exit-code 1`) per `references/blender-mcp-and-headless-workflow.md`, `references/image-to-3d-pipeline.md`, `references/fabric-apparel-recipe.md` |
+
+It is a retrieval order, not an automatic package choice; project code, lockfiles, and acceptance evidence
 remain authoritative. If there is no documented gap, default to `reuse`. Only
 after recording a gap, version/license, scoped POC, fallback, and rollback may
 you search GitHub, install a package, or change renderer.
@@ -93,11 +98,10 @@ Do not extract a large SDK after one product. Add a second product contract test
 ### 4. Handle candidates and product-specific states
 
 For AI/generated candidates (Hunyuan3D, Tripo, etc.), read `references/ai-model-provenance-and-recovery.md`
-for provenance, privacy, quarantine, UV, decimation, and material rules. Run the 4-step recovery pipeline
-(headless decimation via `scripts/decimate_ai_glb.py`, metric transform normalization, separated orthographic
-dual-sided UV re-projection, and PBR Sheen material injection). For soft goods (`apparel-garment`) and Blender
+for provenance, privacy, quarantine, UV, decimation, and material rules. Follow the dual-track Blender MCP + headless CLI discipline in `references/blender-mcp-and-headless-workflow.md` (`--factory-startup --python-exit-code 1`, 4-angle adversarial visual inspection, `progress.html` before/after comparison, and optional workstation GPU render packs when local hardware is light). Run the recovery pipeline
+(watertight `VOXEL` remesh when fragmented >1,000 islands or `Decimate` via `scripts/decimate_ai_glb.py`, metric transform normalization, separated 3-slot orthographic UV re-projection `Mat_Front`/`Mat_Back`/`Mat_Inner`, clean feathered print compositing, and multi-fabric PBR Sheen/Normal injection). For soft goods (`apparel-garment`) and Blender
 production boundaries, use `references/product3d-production-boundary.md`, `references/product-capability-contract.md`,
-and `references/fabric-apparel-recipe.md`: **prioritize the AI Image-to-3D + 4-step recovery pipeline as the primary commercial route** (superior organic 3D silhouette and fabric drape), and use pure procedural quad-cage lofting (`scripts/blender_headless_garment.py`, user visual acceptance baseline 60/100) only when external 3D base meshes are prohibited. Subagent/Adversarial Critic scores are engineering diagnostics only and never replace user visual acceptance.
+and `references/fabric-apparel-recipe.md`: **prioritize the AI Image-to-3D + recovery pipeline as the primary commercial route** (superior organic 3D silhouette and fabric drape, supporting runtime 3-fabric presets from one watertight base GLB), and use pure procedural quad-cage lofting (`scripts/blender_headless_garment.py`, user visual acceptance baseline 60/100) only when external 3D base meshes are prohibited. For Route 1 procedural/cinematic Three.js scenes, apply `references/threejs-cinematic-single-file-recipe.md` (`ACESFilmic`, `HalfFloat` `EffectComposer`, `threshold > 1.0` Bloom, `RoomEnvironment` IBL, `layer 1` + `camera.layers.enable(1)`, `InstancedMesh`, container `ResizeObserver`, and `window.__CAPTURE__(t)`). Subagent/Adversarial Critic scores are engineering diagnostics only and never replace user visual acceptance.
 For an opening/reveal state, keep parts, pivots, camera snapshots, restore behavior, and reduced-motion checks in
 the product manifest and evidence record. A candidate never replaces the approved runtime asset before visual acceptance.
 
@@ -167,8 +171,10 @@ Keep the engine extensible through data and adapters, not speculative abstractio
 ## Included references and script
 
 - `references/product3d-production-boundary.md` — modeling/runtime boundary, Blender state rules, and the Current → V1 → Future maturity contract.
+- `references/blender-mcp-and-headless-workflow.md` — Route 2 dual-track guide pairing live Blender MCP look-dev with deterministic headless CLI (`--factory-startup --python-exit-code 1`), 4-angle adversarial visual audit, `progress.html` galleries, and portable GPU render packs.
+- `references/threejs-cinematic-single-file-recipe.md` — Route 1 guide covering online `importmap` vs offline IIFE single-file delivery, `ACESFilmic` + `HalfFloat` Bloom (`threshold > 1.0`), `RoomEnvironment` IBL, `layer 1` rim isolation, `InstancedMesh`, responsive portrait framing, and `MediaRecorder`/`window.__CAPTURE__(t)` export.
 - `references/ai-model-provenance-and-recovery.md` — generated-model failure modes, provenance, and privacy rules.
-- `references/image-to-3d-pipeline.md` — step-by-step SOP for 4-step AI GLB reconstruction (`--mode rebuild`) and 1-base-GLB instant batch SKU generation (`--mode swap` / `--mode batch`).
+- `references/image-to-3d-pipeline.md` — step-by-step SOP for 4-step AI GLB reconstruction (`--mode rebuild`, including watertight Voxel Remesh recovery for fragmented meshes & 3-slot interior isolation) and 1-base-GLB instant batch SKU generation (`--mode swap` / `--mode batch`).
 - `references/product-capability-contract.md` — renderer-neutral manifest shape and complexity ladder.
 - `references/research-integration-matrix.md` — researched Three.js/GitHub options and the POC gates for each.
 - `references/poc-decision-record.md` — comparable plugin POC measurements, thresholds, and accept/defer/reject record.

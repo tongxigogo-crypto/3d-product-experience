@@ -29,6 +29,23 @@ All notable changes to this project are documented here. The format follows
 - `README.md` / `README.zh-CN.md` — the license sections link to `NOTICE.md`
   instead of restating the terms in two places.
 
+## [0.4.0] - 2026-12-10
+
+### Added
+
+- **Dual Production Routes in `README.md`, `README.zh-CN.md`, and `SKILL.md`**:
+  explicitly documents **Route 1 (Direct Three.js Web Creation)** alongside **Route 2 (AI 3D / Parametric Modeling → Local Blender MCP & Headless CLI → Studio Render & Web/Mini Delivery)**.
+- **`references/blender-mcp-and-headless-workflow.md`**: dual-track operating standard combining live Blender MCP look-dev/inspection with deterministic `--factory-startup --python-exit-code 1` headless scripts, 4-angle adversarial visual reviews, `progress.html` before/after comparison galleries, interactive WebGL Studio Tuners, and portable dedicated-GPU render packs.
+- **`references/threejs-cinematic-single-file-recipe.md`**: generic recipe distilling Online multi-CDN `importmap` vs. Offline IIFE single-file mode choice, `ACESFilmic` + `HalfFloatType` `EffectComposer`, `UnrealBloomPass` (`threshold > 1.0`), `RoomEnvironment` IBL, `layer 1` rim light isolation + `camera.layers.enable(1)`, `InstancedMesh` budgets, `ResizeObserver` portrait framing compensation, and `MediaRecorder` / `window.__CAPTURE__(t)` video export hooks.
+- **`docs/showcase/` & Detailed READMEs**: added a live interactive 3-fabric apparel T-shirt v2 viewer (`docs/showcase/tshirt-v2.html`), before/after comparison gallery (`docs/showcase/index.html`), and 9 EXIF-stripped showcase previews embedded into `README.md` and `README.zh-CN.md`.
+
+### Changed
+
+- **`references/image-to-3d-pipeline.md` (`v1.5.0`)**: added watertight `VOXEL` remesh recovery (`0.0028m` → triangulate → decimate → mild `CorrectiveSmooth`) for fragmented AI meshes (>1,000 islands / open collar-hem slits), 3-slot interior isolation (`Mat_Front` / `Mat_Back` / `Mat_Inner`), feathered clean-canvas print compositing, and `--factory-startup --python-exit-code 1` CLI flags.
+- **`references/fabric-apparel-recipe.md` (`v1.5.0`)**: added multi-fabric runtime preset architecture (Combed Cotton / Washed Slub Cotton / Mercerized Silky-Touch Cotton) with pre-tiled `CanvasTexture` normal maps avoiding `uvTransform` conflicts, thin-shell `receiveShadow = false` collar shadow fix, scale-before-center floor alignment, and `THREE.PCFShadowMap`.
+- **`scripts/decimate_ai_glb.py`**: updated header CLI examples to include `--factory-startup --python-exit-code 1` and neutral relative paths (no runtime breaking changes).
+- **`package.json`**: bumped version to `0.4.0` and added `blender`, `mcp` keywords.
+
 ## [0.3.0] - 2026-10-25
 
 ### Added

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Product Experience · Route 2 Sample Showcase (Apparel T-Shirt v2)</title>
+<style>
+  :root {
+    --bg: #0f1116;
+    --card: #171a22;
+    --border: rgba(255,255,255,0.10);
+    --text: #f3f5f8;
+    --muted: #9da4b3;
+    --accent: #0a84ff;
+    --good: #32d74b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 36px 24px 72px;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; }
+  header { margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .pill {
+    display: inline-block; padding: 4px 10px; border-radius: 999px;
+    background: rgba(10,132,255,0.16); color: #64b5ff; font-size: 12px; font-weight: 600;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .links { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .links a {
+    display: inline-block; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    text-decoration: none; color: #fff; background: var(--accent);
+  }
+  .links a.secondary { background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--text); }
+
+  section { margin-top: 38px; }
+  h2 { font-size: 19px; font-weight: 600; margin-bottom: 6px; }
+  .sec-desc { color: var(--muted); font-size: 13.5px; margin-bottom: 16px; }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin-bottom: 22px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+  }
+  .kpi .label { font-size: 12px; color: var(--muted); }
+  .kpi .val { font-size: 21px; font-weight: 700; margin: 4px 0; color: #fff; }
+  .kpi .delta { font-size: 12px; color: var(--good); }
+
+  table {
+    width: 100%; border-collapse: collapse; background: var(--card);
+    border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 13.5px;
+  }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: rgba(255,255,255,0.04); color: #cfd5e2; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .tag-ok { color: var(--good); font-weight: 600; }
+  .tag-bad { color: #ff6961; font-weight: 600; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .card img { width: 100%; height: auto; display: block; background: #090b0f; }
+  .card .cap { padding: 12px 14px; font-size: 13px; color: #d7dce7; }
+  .card .cap b { color: #fff; display: block; margin-bottom: 2px; font-size: 13.5px; }
+  .card .cap span { color: var(--muted); font-size: 12px; }
+  .mobile-frame { max-height: 500px; width: auto !important; margin: 0 auto; object-fit: contain; }
+
+  footer {
+    margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 12.5px;
+  }
+  footer a { color: #8ec5ff; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="pill">3d-product-experience v0.4.0 · Route 2 Iterative Sample</div>
+    <h1>Apparel 3D Sample Showcase: Watertight Topology &amp; 3-Fabric Viewer (v2)</h1>
+    <p class="sub">
+      Demonstration of Route 2 (AI 3D base mesh &rarr; Local Blender MCP + headless <code>--factory-startup</code> watertight remesh &rarr; Cycles look-dev &rarr; single-file offline Three.js HTML viewer).
+      Current v2 stage is published as an iterative visual sample; further visual polish is planned for the next iteration.
+    </p>
+    <div class="links">
+      <a href="tshirt-v2.html">Launch Interactive 3D Viewer / 打开交互式 3D 预览</a>
+      <a href="../index.html" class="secondary">Contract Demo Adapter / 契约演示页</a>
+      <a href="https://github.com/tongxigogo-crypto/3d-product-experience" class="secondary">GitHub Repository</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Measured Before / After QA Metrics（实测几何与浏览器指标）</h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="label">Triangles / 三角面数</div><div class="val">150,000 &rarr; 65,000</div><div class="delta">-56.7% lighter mesh</div></div>
+      <div class="kpi"><div class="label">Connected Islands / 连通网格岛</div><div class="val">12,436 &rarr; 1</div><div class="delta">Watertight / 0 boundary edges</div></div>
+      <div class="kpi"><div class="label">GLB Size / 模型体积</div><div class="val">7.47 MB &rarr; 2.45 MB</div><div class="delta">-67.3% smaller binary</div></div>
+      <div class="kpi"><div class="label">Offline HTML / 单文件网页</div><div class="val">11.20 MB &rarr; 6.64 MB</div><div class="delta">0 console errors &amp; warnings</div></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Check / 检查项</th>
+          <th>v1 Baseline / 原版基线</th>
+          <th>v2 Watertight Rebuild / 水密重构版</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Mesh Islands &amp; Open Seams</td><td class="tag-bad">12,436 islands / 166,954 boundary edges</td><td class="tag-ok">1 watertight island / 0 boundary edges</td></tr>
+        <tr><td>Sharp Normal Flips (&gt;120&deg;)</td><td class="tag-bad">1,845 flips</td><td class="tag-ok">1 flip</td></tr>
+        <tr><td>Material &amp; Collar Shadow Fix</td><td>2 slots; thin cloth received dark self-shadow inside collar</td><td class="tag-ok">3 slots (<code>Mat_Front</code>/<code>Mat_Back</code>/<code>Mat_Inner</code>); <code>receiveShadow = false</code></td></tr>
+        <tr><td>Floor Contact Alignment</td><td class="tag-bad">Center-before-scale clipped hem into floor plane</td><td class="tag-ok">Scale-before-center keeps hem cleanly above shadow</td></tr>
+        <tr><td>Runtime Material Presets</td><td>Single cotton preset</td><td class="tag-ok">3 switchable fabrics (Combed / Slub / Mercerized)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>1. Baseline v1 vs. v2 Watertight Studio Rebuild（重构前后对比）</h2>
+    <p class="sec-desc">Side-by-side comparison from v1 WebGL clipping artifacts to v2 Blender Cycles studio look-dev and clean wireframe topology.</p>
+    <div class="grid-3">
+      <div class="card">
+        <img src="images/tshirt-v1-baseline.jpg" alt="v1 Baseline WebGL">
+        <div class="cap"><b>v1 Baseline WebGL</b><span>Hem clips into gray floor plane; dashed photo guidelines remain</span></div>
+      </div>
+      <div class="card">
+        <img src="images/tshirt-v2-cycles-34.jpg" alt="v2 Blender Cycles 3/4">
+        <div class="cap"><b>v2 Blender Cycles 3/4</b><span>Clean cotton canvas, soft studio shadow, isolated collar interior</span></div>
+      </div>
+      <div class="card">
+        <img src="images/tshirt-v2-wireframe.jpg" alt="v2 Watertight Wireframe">
+        <div class="cap"><b>v2 Watertight Wireframe</b><span>65,000 continuous manifold triangles, 0 seams or splinters</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Three-Fabric Cycles Renders（三套面料影棚渲染）</h2>
+    <p class="sec-desc">One shared watertight base mesh paired with three weave normal maps and calibrated PBR parameters.</p>
+    <div class="grid-3">
+      <div class="card">
+        <img src="images/tshirt-fabric-combed.jpg" alt="260g Combed Cotton">
+        <div class="cap"><b>260g Combed Cotton / 纯棉精梳棉</b><span>Balanced matte cotton weave with soft grazing sheen</span></div>
+      </div>
+      <div class="card">
+        <img src="images/tshirt-fabric-slub.jpg" alt="Washed Slub Cotton">
+        <div class="cap"><b>Washed Vintage Slub / 水洗复古竹节棉</b><span>Warm cotton tint with anisotropic slub yarn relief and stronger sheen</span></div>
+      </div>
+      <div class="card">
+        <img src="images/tshirt-fabric-mercerized.jpg" alt="Mercerized Cotton">
+        <div class="cap"><b>Mercerized Silky-Touch / 丝光精纺冰丝棉</b><span>Cool high-density knit with subtle clearcoat highlight along shoulders</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Standalone WebGL Viewer Verification（桌面端 &amp; 手机端实测）</h2>
+    <p class="sec-desc">Tested on Chrome Desktop and emulated 390&times;844 mobile portrait with 0 console errors and 0 failed network requests.</p>
+    <div class="grid-3">
+      <div class="card">
+        <img src="images/tshirt-web-desktop.jpg" alt="WebGL Desktop Front">
+        <div class="cap"><b>Desktop 1280&times;800</b><span>Single-row camera &amp; fabric dock; clean shadow clearance</span></div>
+      </div>
+      <div class="card">
+        <img src="images/tshirt-web-tuner.jpg" alt="WebGL Studio Tuner">
+        <div class="cap"><b>Interactive Studio Tuner</b><span>Real-time exposure, sheen, roughness, normal &amp; light sliders + JSON export</span></div>
+      </div>
+      <div class="card">
+        <img class="mobile-frame" src="images/tshirt-web-mobile.jpg" alt="WebGL Mobile 390x844">
+        <div class="cap"><b>Mobile 390&times;844 Portrait</b><span>Automatic portrait distance compensation keeps both sleeves uncropped</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Source: <a href="https://github.com/tongxigogo-crypto/3d-product-experience">tongxigogo-crypto/3d-product-experience</a> ·
+    Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> (Non-commercial use only; attribution required). See <a href="../../NOTICE.md">NOTICE.md</a>.
+  </footer>
+</div>
+</body>
+</html>

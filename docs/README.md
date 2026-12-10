@@ -21,6 +21,11 @@ npm run demo    # http://localhost:4173
 GitHub Pages can serve this directory directly:
 **Settings → Pages → Source: Deploy from a branch → `main` / `/docs`**.
 
+## Showcase
+
+- `showcase/index.html`: before/after comparison gallery for the Route 2 3-fabric apparel T-shirt (`v2` iterative sample), using EXIF-stripped preview images under `showcase/images/`.
+- `showcase/tshirt-v2.html`: standalone offline Three.js viewer built from the watertight 65,000-triangle `.glb` with live switching across three fabric presets and a Studio Tuner panel.
+
 ## What it deliberately does not do
 
 - It does not validate the manifest at runtime. Build-time validation is the

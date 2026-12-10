@@ -12,19 +12,19 @@ AI 图生 3D 底模四步法重构 & 同品类“一模多款”极速批量生�
 
 1) 单款极速生成：
    python3 decimate_ai_glb.py --mode swap \
-     --base_glb /path/to/shirt-final.glb \
-     --base_html /path/to/狗狗T恤-3D.html \
-     --front /path/to/new_front.jpg \
-     --back /path/to/new_back.jpg \
+     --base_glb ./shirt-final.glb \
+     --base_html ./template-3D.html \
+     --front ./new_front.jpg \
+     --back ./new_back.jpg \
      --title "新款猫咪拉链短袖T恤 · 3D 预览" \
-     --out_glb /path/to/cat-shirt.glb \
-     --out_html /path/to/猫咪T恤-3D.html
+     --out_glb ./dist/cat-shirt.glb \
+     --out_html ./dist/cat-shirt-3D.html
 
 2) 多款批量生成（传入 JSON 清单）：
    python3 decimate_ai_glb.py --mode batch \
-     --base_glb /path/to/shirt-final.glb \
-     --base_html /path/to/狗狗T恤-3D.html \
-     --batch_json /path/to/sku_list.json
+     --base_glb ./shirt-final.glb \
+     --base_html ./template-3D.html \
+     --batch_json ./sku_list.json
 
    其中 `sku_list.json` 格式示例：
    [
@@ -40,11 +40,11 @@ AI 图生 3D 底模四步法重构 & 同品类“一模多款”极速批量生�
 --------------------------------------------------------------------------------
 【模式 B：新产品版型首件母版重构（Blender 无头四步法，约 15 秒）】
 当遇到全新版型（如连帽卫衣、新领型）且只有 AI 原始百万面高模 GLB 时，在 Blender 中运行：
-   blender -b --python decimate_ai_glb.py -- --mode rebuild \
-     --in_glb /path/to/raw_ai_150w.glb \
-     --front /path/to/front.jpg \
-     --back /path/to/back.jpg \
-     --out_glb /path/to/shirt-final.glb \
+   blender --factory-startup -b --python-exit-code 1 --python decimate_ai_glb.py -- --mode rebuild \
+     --in_glb ./raw_ai_150w.glb \
+     --front ./front.jpg \
+     --back ./back.jpg \
+     --out_glb ./shirt-final.glb \
      --faces 52500
 """
 

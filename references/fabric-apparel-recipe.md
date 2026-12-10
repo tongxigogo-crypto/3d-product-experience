@@ -1,6 +1,6 @@
 # 软质服装与纺织面料物理仿真配方指南 (Fabric & Apparel Recipe)
 
-> 规范版本：v1.4.0 · 适用产品：T恤、卫衣、衬衫、抱枕、纺织品与双面印花服饰
+> 规范版本：v1.5.0 · 适用产品：T恤、卫衣、衬衫、抱枕、纺织品与双面印花服饰
 
 ---
 
@@ -83,7 +83,7 @@ const cottonMaterial = new THREE.MeshPhysicalMaterial({
 在 Blender 中分配 3 个独立材质槽位，glTF 导出为独立的 Primitive 分组：
 - 槽位 0 (`Mat_Front`)：正面照片投影（带印花主角）；
 - 槽位 1 (`Mat_Back`)：背面照片投影（带背面揭晓元素，如尾巴、背影）；
-- 槽位 2 (`Mat_Trim`)：领圈、袖口与侧缝纯白面料，采样高光与织物底色。
+- 槽位 2 (`Mat_Inner` / `Mat_Trim`)：领圈、袖口与下摆内衬纯白面料，采样高光与织物底色，彻底避免正反贴图渗入内壁。
 
 ### UV 映射归一化公式
 $$v = \frac{z - z_{\min}}{z_{\max} - z_{\min}} \cdot S_v + V_{\text{offset}}$$
@@ -97,3 +97,26 @@ $$u_{\text{front}} = 0.50 + \frac{x}{W_{\text{body}}}, \quad u_{\text{back}} = 0
 1. **避免 `file://` 下的 Blob ES 模块导入**：使用 `esbuild` 打包为标准 IIFE 脚本（`window.THREE` 全局对象），彻底根除浏览器沙箱 `blob:null` 跨源拦截；
 2. **内联 GLB Base64**：将经过压缩的 GLB 文件转为 Base64 内嵌在 HTML 的 `<script id="b64-glb" type="text/plain">` 中；
 3. **触控与惯性平滑阻尼**：加入阻尼衰减系数 $k = 1 - 0.0016^{\Delta t}$，确保拖拽、缩放及一键切换（正面/背面/特写）体验丝滑，达到 60fps 稳定帧率。
+
+---
+
+## 6. 一模三面料运行时切换架构与 WebGL 关键避坑（v1.5.0 新增）
+
+无需为不同棉质面料重复导出多个 GLB。基于 **1 个水密母版 GLB + 3 张可平铺微织纹法线图（`512×512`）**，即可在 Blender Cycles 与 Three.js Web 端同步实现一键切换面料效果：
+
+### 6.1 解决 Three.js `map` 与 `normalMap` 共用 UV 变换的冲突
+在 Three.js `MeshPhysicalMaterial` 中，`map` 与 `normalMap` 默认共享同一套 `uvTransform`。若直接对 `normalMap` 设置 `repeat.set(10, 10)`，会导致正面主图 `map` 找不到对应重复倍率或触发偏移异常。
+- **工程解法**：加载嵌入的 `512×512` 织纹法线 PNG 后，在浏览器内存用离屏 `<canvas>` 预先按 `tileCount`（如 `8×8` / `10×10` / `12×12`）平铺绘制成 `1536×1536` `CanvasTexture`（`RepeatWrapping`，`NoColorSpace`），这样在不修改 Shader、保持主图 UV `(1,1)` 的前提下实现高清微观针织肌理。
+
+### 6.2 Blender Cycles 与 Three.js 同步三面料参数标定
+
+| 面料预设 ID | 视觉与触感定位 | 底布倾向 | `roughness` | `metalness` | `sheen` | `sheenRoughness` | `clearcoat` / `clearcoatRoughness` | `normalScale`（平铺倍率） |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `combed`（260g 纯棉精梳棉） | 日系重磅柔和哑光、细密平纹 | 洁净本白 `#FAF9F5` | `0.86` | `0.00` | `0.58` | `0.45` | `0.00` / `0.45` | `0.24` (`10×10`) |
+| `slub`（水洗复古竹节棉） | 复古暖米棉感、不规则横纵向竹节肌理 | 暖米本白 `#F0EADB` | `0.95` | `0.00` | `0.80` | `0.62` | `0.00` / `0.55` | `0.72` (`8×8`) |
+| `mercerized`（丝光精纺冰丝棉） | 爽滑冷白高织密、肩袖呈细腻丝光反射 | 冷白偏青 `#FDFEFF` | `0.38` | `0.03` | `0.34` | `0.20` | `0.24` / `0.26` | `0.12` (`12×12`) |
+
+### 6.3 网页端服装写实三大必避缺陷
+1. **薄壳关闭自阴影接收（解决领口内暗灰斜片）**：衣物网格保持 `mesh.castShadow = true` 向地面投影，但必须设 **`mesh.receiveShadow = false`**，否则单层/双面薄壳会在领口内壁与袖窿产生大块阴影自投影暗角。
+2. **先缩放再居中定地板（解决下摆插进地面灰块）**：必须先执行 `model.scale.setScalar(scale)` + `model.updateMatrixWorld(true)`，**然后再计算 `Box3` 中心定位与地板阴影高度（`finalBox.min.y - 0.055`）**；若先居中再缩放，下摆会向下偏移穿透影棚地面。
+3. **阴影贴图类型更新（Three.js r185+）**：使用 `THREE.PCFShadowMap` 替代已弃用的 `THREE.PCFSoftShadowMap`，保持 Console 零警告、零报错。

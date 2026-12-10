@@ -1,6 +1,6 @@
 # AI 图生 3D（Image-to-3D）四步法重构与同品类“一模多款”批量生成规范
 
-> 规范版本：v1.4.0 · 适用范围：T恤、卫衣、衬衫、软包、鞋帽等软质有机产品
+> 规范版本：v1.5.0 · 适用范围：T恤、卫衣、衬衫、软包、鞋帽等软质有机产品
 
 本指南包含两大完整生产标准：
 1. **阶段一（首件母版构建，约 15 秒）**：当遇到**全新版型**（如新款式卫衣、新领型）时，利用 AI 图生 3D（腾讯混元 3D / Tripo3D）生成初始底模，再通过 Blender 四步法重构出 **1 个标准母版 `.glb`（如 `shirt-final.glb`）**；
@@ -35,29 +35,39 @@ AI 原始高模 (T恤.glb, 150万面)
 
 当且仅当产品**几何轮廓改变**（例如从圆领短袖变为连帽卫衣）时执行一次：
 
-### Step 1：拓扑减面与流形平滑（Decimation）
-- **痛点**：混元 3D / Tripo 直接导出的 `.glb` 通常高达 80 万~150 万面，浏览器直接加载必掉帧。
-- **操作**：在 Blender 中加载高模，添加 `Decimate (Collapse)` 修改器，按比例收缩至 **50,000 ~ 55,000 面**，执行 `shade_smooth()`。
+### Step 1：拓扑减面、碎裂岛水密修复与流形平滑（Decimation & Watertight Recovery）
+- **痛点**：混元 3D / Tripo 直接导出的 `.glb` 通常高达 80 万~150 万面，且常伴有成千上万个孤立碎裂网格岛（例如 12,000+ 岛、十万级开口边界边），导致领口/下摆微裂纹与 120° 以上的极端法线翻转。
+- **常规清洗路线（整体网格可用时）**：在 Blender 中加载高模，添加 `Decimate (Collapse)` 修改器，按比例收缩至 **50,000 ~ 65,000 面**，执行 `shade_smooth()`。
+- **碎裂网格水密重构路线（当检测到 >1,000 个独立岛或领口/下摆出现开口裂缝时）**：
+  - 单靠顶点合并（`remove_doubles`）无法消除所有碎裂薄片与法线翻转；
+  - 实测验证方案：**`VOXEL` 体素重构（`voxel_size = 0.0028m`，对应约 `0.72m` 衣长尺度）→ `TRIANGULATE` → `DECIMATE` 至 `50,000 ~ 65,000` 面 → 轻度 `CORRECTIVE_SMOOTH`（`factor=0.35`, `iterations=4`）→ `mesh.validate()`**；
+  - 可将上万块碎裂网格收口为 **1 块连续水密网格、0 条非流形边、0 条开口边界边**，同时将极端法线翻转由数千处降至接近零。
 
 ### Step 2：尺度校准与变换矩阵归一化（Normalize Transform）
 - **痛点**：AI 模型的原点偏移且带旋转四元数。
 - **操作**：将模型居中对齐世界原点，按真实物理尺寸（如衣长 `0.72m`、胸宽 `0.55m`）缩放，执行 `bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)`。
 
-### Step 3：正反双材质物理槽隔离与正交 UV 重投影（Zero-Bleed Orthographic UV）
-- **痛点**：AI 自带贴图仅 512/1024 分辨率且前后串色。
+### Step 3：三槽位材质物理隔离、羽化底布合成与正交 UV 重投影（Zero-Bleed Orthographic UV）
+- **痛点**：AI 自带贴图仅 512/1024 分辨率且前后串色，局部抠图还易把虚线参照线、折痕灰底方框直接烘进贴图，且领口内壁与前后主面混在同一材质槽时容易穿模或受正面图干扰。
 - **操作**：
-  1. 彻底丢弃 AI 原生 UV 与模糊贴图；
-  2. 遍历网格多边形：法线朝前（Blender 中 $n_y \le 0$）分配至槽位 0（`Mat_Front`），法线朝后（$n_y > 0$）分配至槽位 1（`Mat_Back`）；
+  1. 彻底丢弃 AI 原生 UV 与模糊贴图，**先创建并保留三槽位索引顺序后再做面分配**（避免重建槽位导致索引错位）：
+     - 槽位 0（`Mat_Front`）：外表面朝前多边形（Blender 中 $n_y \le 0$）；
+     - 槽位 1（`Mat_Back`）：外表面朝后多边形（$n_y > 0$）；
+     - 槽位 2（`Mat_Inner`）：领口/袖口/下摆内衬与内壁过渡面，使用与布料同色的洁净纯棉底色，完全隔离正反印花图。
+  2. **干净底图羽化合成**：从高清实拍正面/背面图中紧凑裁切主体印花区并做边缘柔和羽化，平铺合成为 `2048×2048` 洁净纯棉本白画布（`#F6F5F1`），剔除原图残留虚线、折痕线及方形灰框。
   3. 按包围盒归一化坐标 $(n_x, n_z) \in [0, 1]$ 写入正交投影 UV：
      - 正面：$u = 0.031 + 0.938 n_x,\quad v = 0.064 + 0.886 n_z$
      - 背面：$u = 0.969 - 0.938 n_x,\quad v = 0.064 + 0.886 n_z$
 
 ### Step 4：PBR 纯棉微绒毛材质（Sheen）与母版导出
-- **操作**：绑定 2048×2048 的 `front_diffuse` / `front_normal` 与 `back_diffuse` / `back_normal`，Three.js 端配置 `MeshPhysicalMaterial`（`roughness: 0.80, metalness: 0.0, sheen: 0.65, sheenRoughness: 0.35`），导出为标准母版 `shirt-final.glb`。
+- **操作**：绑定 2048×2048 的 `front_diffuse` 与 `back_diffuse` 及可平铺微观织纹法线，Three.js 端配置 `MeshPhysicalMaterial`（详见 `fabric-apparel-recipe.md`），导出为标准母版 `shirt-final.glb`（建议体积控制在 2~3 MB）。
 
 #### 首件母版一键构建命令（模式 B：`--mode rebuild`）
+> **Blender CLI 纪律**：无头执行一律带 `--factory-startup --python-exit-code 1`，防止本地插件污染或 Python 异常却返回退出码 `0`（详见 `blender-mcp-and-headless-workflow.md`）。
+
 ```bash
-blender -b --python scripts/decimate_ai_glb.py -- \
+blender --factory-startup -b --python-exit-code 1 \
+  --python scripts/decimate_ai_glb.py -- \
   --mode rebuild \
   --in_glb ./raw_ai_150w.glb \
   --front ./front.jpg \

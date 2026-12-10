@@ -1,6 +1,6 @@
 {
   "name": "3d-product-experience",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Contract toolkit for Three.js/glTF product viewers: freeze the approved asset, keep facts separate from demo assumptions, and gate changes on visual evidence.",
   "type": "module",
   "license": "CC-BY-NC-4.0",
@@ -36,6 +36,8 @@
     "product-viewer",
     "3d",
     "agent-skill",
+    "blender",
+    "mcp",
     "design-contract",
     "visual-acceptance"
   ],
