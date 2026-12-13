@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-13
+
+The entry below also records the `NOTICE.md` and attribution work that shipped
+with the 0.4.0 commit but was listed as unreleased at the time; this version
+corrects that omission.
+
 ### Added
 
 - **`NOTICE.md`** — a plain-language companion to `LICENSE`: what is allowed, the
