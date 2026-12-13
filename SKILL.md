@@ -1,6 +1,6 @@
 ---
 name: 3d-product-experience
-description: Use when building or repairing a Three.js/glTF product viewer or its Web/Mini semantic contract.
+description: Use when turning any product into a 3D model, render, animation, or interactive experience, or when revising an existing product asset. Covers Blender, AI-generated models, realistic materials and textures, assembly states, and Three.js/glTF product viewers for Web and Mini Programs.
 ---
 
 # 3D Product Experience
@@ -30,7 +30,13 @@ Use the workflow for:
 
 ## Workflow
 
-### 0. Respect the Product 3D production boundary
+### 0. Research the product's material properties
+
+**Start every product 3D task here**, including geometry-only work, quick prototypes, and work from an existing model. Use the provided product name, exact model or SKU, specifications, photos, and samples to identify the materials and finishes of the visible parts. Look up their relevant properties in product-specific or supplier documentation first, then consult material-class sources to fill gaps.
+
+Record each relevant part's material, finish, observable properties, evidence, and unknowns in the existing brief or change notes. Mark unverified choices as provisional. Complete this lookup before choosing a production route or starting modeling, texturing, shading, lighting, or rendering. Use those properties to choose geometry, maps, shaders, and lighting according to the [Material Attribute Workflow](references/material-attribute-workflow.md).
+
+### 0.1 Select the production route
 
 This Skill governs product-viewer contracts and evidence; it is not a Blender
 runtime or a claim that this repository contains a Blender/GLB/Three.js/Mini
@@ -41,7 +47,7 @@ architecture or production boundaries. Engineering diagnostics never
 replace user visual acceptance. External research remains **待核验** until a
 scoped POC or official source confirms it.
 
-For a new 3D task, before the baseline pass, check your local 3D Research /
+After the material lookup, for a new 3D task check your local 3D Research /
 Capability Registry (or workspace knowledge base) and choose the matching production route once for that task:
 
 | Route | When to select | Primary tools & references |
@@ -180,6 +186,7 @@ Keep the engine extensible through data and adapters, not speculative abstractio
 - `references/poc-decision-record.md` — comparable plugin POC measurements, thresholds, and accept/defer/reject record.
 - `references/qa-and-evidence-contract.md` — visual, automated, accessibility, performance, and evidence gates.
 - `references/color-parity-contract.md` — repeatable cross-renderer capture conditions, semantic region sampling, material-specific CIEDE2000 gates, and invalid-evidence rules.
+- `references/material-attribute-workflow.md` — research material properties first, then map visible cues to geometry, textures, shaders, and controlled render or browser checks.
 - `references/fabric-apparel-recipe.md` — physical simulation recipe for garments, PBR Sheen parameters, quad cage topology, drop shoulders, and dual-sided zero-bleed UV projection.
 - `references/glass-liquid-optics-recipe.md` — optical PBR recipes for transmissive glass, liquids, IOR, chromatic dispersion, and caustic approximations.
 - `references/single-file-bundle-guide.md` — esbuild IIFE bundling guidelines for standalone offline HTML viewers, inlining Base64 GLB assets, and avoiding browser sandbox CORS issues.

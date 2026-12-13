@@ -23,11 +23,24 @@ All notable changes to this project are documented here. The format follows
   carries its own source, license and attribution terms.
 - **License banner at the top of `README.md` / `README.zh-CN.md`** — the
   restriction is visible before the reader scrolls to the bottom.
+- **`references/material-attribute-workflow.md`** — find out what a material is
+  and which cues are observable before choosing geometry, maps, shaders or
+  lighting: record material, finish, observable properties, evidence and
+  unknowns per part, then map visible behaviour to a production route and a
+  verification view.
+- **`§0` and `§0.1` in `SKILL.md`** — the material lookup and the route choice
+  are now the opening steps of every product 3D task, including geometry-only
+  work and work on an existing model. The old boundary-only `§0` is replaced.
 
 ### Changed
 
 - `README.md` / `README.zh-CN.md` — the license sections link to `NOTICE.md`
   instead of restating the terms in two places.
+- **`references/fabric-apparel-recipe.md`** — `§6` rewritten around
+  attribute-driven presets: whether base colour and weave can be sampled
+  independently, presets chosen from fabric properties, and the three defects a
+  web viewer must avoid. It replaces the earlier single `uvTransform` conflict
+  recipe and the fixed Cycles/Three.js parameter table.
 
 ## [0.4.0] - 2026-12-10
 
