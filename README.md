@@ -148,6 +148,7 @@ Three independent layers you can adopt incrementally:
    });
    ```
 3. **An agent skill, dual-route playbook & headless scripts** — `SKILL.md` + `references/` + `scripts/`:
+   - `references/material-attribute-workflow.md` — find out what the material is and which cues are observable first, then choose geometry, maps, shaders and lighting, and verify in the actual delivery form;
    - `references/blender-mcp-and-headless-workflow.md` — live Blender MCP + `--factory-startup --python-exit-code 1` CLI workflow, 4-angle critic loop, `progress.html` galleries, and portable GPU render packs;
    - `references/threejs-cinematic-single-file-recipe.md` — direct Three.js multi-CDN `importmap` vs offline IIFE bundling, `ACESFilmic` + high-threshold Bloom, `layer 1` rim lights, `InstancedMesh`, and portrait framing;
    - `references/image-to-3d-pipeline.md` — watertight Voxel Remesh recovery, 3-slot zero-bleed UV re-projection, and 1-base-GLB batch SKU swapping (`decimate_ai_glb.py`);

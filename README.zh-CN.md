@@ -130,7 +130,7 @@ p3d validate --file manifest.json --strict --strict-privacy
 | --- | --- | --- |
 | 契约与校验器 | `src/` & `references/product-capability-contract.md` | 零外部 npm 依赖的 `p3d validate` / `p3d privacy` 校验器与统一产品清单契约 |
 | 双路线工作流手册 | `SKILL.md`<br>`references/blender-mcp-and-headless-workflow.md`<br>`references/threejs-cinematic-single-file-recipe.md` | 路线 1（Three.js 直出电影级单文件）与路线 2（Blender MCP + 无头脚本双轨流程、4 视角审片、显卡分流渲染） |
-| 几何与材质配方 | `references/image-to-3d-pipeline.md`<br>`references/fabric-apparel-recipe.md`<br>`references/glass-liquid-optics-recipe.md`<br>`references/single-file-bundle-guide.md`<br>`references/state-engine-architecture.md` | 碎裂 AI 网格体素水密重构、三材质槽正交投影、一模三面料运行时架构、玻璃液体光学与离线单文件打包 |
+| 材质属性与几何配方 | `references/material-attribute-workflow.md`<br>`references/image-to-3d-pipeline.md`<br>`references/fabric-apparel-recipe.md`<br>`references/glass-liquid-optics-recipe.md`<br>`references/single-file-bundle-guide.md`<br>`references/state-engine-architecture.md` | 先查材质属性与可观察特征，再选几何、贴图、着色与布光并在实际交付形态验收；碎裂 AI 网格体素水密重构、三材质槽正交投影、一模三面料运行时架构、玻璃液体光学与离线单文件打包 |
 | 无头自动化脚本 | `scripts/decimate_ai_glb.py`<br>`scripts/blender_headless_garment.py`<br>`scripts/blender_headless_lathe.py` | 混元/Tripo 底模重构（`--mode rebuild`）、1 秒/款批量换图（`--mode swap` / `--mode batch`）、参数化服装与酒瓶生成 |
 | 在线演示与样品 | `docs/` & `docs/showcase/` | GitHub Pages 契约适配页 + 本文狗狗 T 恤 `v2` 三面料完整对比与交互展示 |
 
